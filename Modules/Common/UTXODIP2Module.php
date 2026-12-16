@@ -98,9 +98,9 @@ abstract class UTXODIP2Module extends CoreModule
                 $found++;
 
                 $events[] = ['transaction' => $transaction['txid'],
-                             'address'     => 'pro-reg-tx',
-                             'effect'      => "+?",
-                             'sort_key'    => $sort_key++,
+                    'address'     => 'pro-reg-tx',
+                    'effect'      => "+?",
+                    'sort_key'    => $sort_key++,
                 ];
             }
 
@@ -109,9 +109,9 @@ abstract class UTXODIP2Module extends CoreModule
                 $found++;
 
                 $events[] = ['transaction' => $transaction['txid'],
-                             'address'     => 'pro-up-serv-tx',
-                             'effect'      => "+?",
-                             'sort_key'    => $sort_key++,
+                    'address'     => 'pro-up-serv-tx',
+                    'effect'      => "+?",
+                    'sort_key'    => $sort_key++,
                 ];
             }
 
@@ -120,9 +120,9 @@ abstract class UTXODIP2Module extends CoreModule
                 $found++;
 
                 $events[] = ['transaction' => $transaction['txid'],
-                             'address'     => 'pro-up-reg-tx',
-                             'effect'      => "+?",
-                             'sort_key'    => $sort_key++,
+                    'address'     => 'pro-up-reg-tx',
+                    'effect'      => "+?",
+                    'sort_key'    => $sort_key++,
                 ];
             }
 
@@ -131,9 +131,9 @@ abstract class UTXODIP2Module extends CoreModule
                 $found++;
 
                 $events[] = ['transaction' => $transaction['txid'],
-                             'address'     => 'pro-up-rev-tx',
-                             'effect'      => "+?",
-                             'sort_key'    => $sort_key++,
+                    'address'     => 'pro-up-rev-tx',
+                    'effect'      => "+?",
+                    'sort_key'    => $sort_key++,
                 ];
             }
 
@@ -142,9 +142,9 @@ abstract class UTXODIP2Module extends CoreModule
                 $found++;
 
                 $events[] = ['transaction' => $transaction['txid'],
-                             'address'     => 'cb-tx',
-                             'effect'      => "+?",
-                             'sort_key'    => $sort_key++,
+                    'address'     => 'cb-tx',
+                    'effect'      => "+?",
+                    'sort_key'    => $sort_key++,
                 ];
             }
 
@@ -153,9 +153,9 @@ abstract class UTXODIP2Module extends CoreModule
                 $found++;
 
                 $events[] = ['transaction' => $transaction['txid'],
-                             'address'     => 'qc-tx',
-                             'effect'      => "+?",
-                             'sort_key'    => $sort_key++,
+                    'address'     => 'qc-tx',
+                    'effect'      => "+?",
+                    'sort_key'    => $sort_key++,
                 ];
             }
 
@@ -164,9 +164,9 @@ abstract class UTXODIP2Module extends CoreModule
                 $found++;
 
                 $events[] = ['transaction' => $transaction['txid'],
-                             'address'     => 'mn-hf-tx',
-                             'effect'      => "+?",
-                             'sort_key'    => $sort_key++,
+                    'address'     => 'mn-hf-tx',
+                    'effect'      => "+?",
+                    'sort_key'    => $sort_key++,
                 ];
             }
 
@@ -175,9 +175,9 @@ abstract class UTXODIP2Module extends CoreModule
                 $found++;
 
                 $events[] = ['transaction' => $transaction['txid'],
-                             'address'     => 'asset-lock-tx',
-                             'effect'      => "+?",
-                             'sort_key'    => $sort_key++,
+                    'address'     => 'asset-lock-tx',
+                    'effect'      => "+?",
+                    'sort_key'    => $sort_key++,
                 ];
 
                 // There is some additional data for this transaction type, see https://github.com/dashpay/dips/blob/master/dip-0027.md
@@ -188,9 +188,28 @@ abstract class UTXODIP2Module extends CoreModule
                 $found++;
 
                 $events[] = ['transaction' => $transaction['txid'],
-                             'address'     => 'asset-unlock-tx',
-                             'effect'      => "+?",
-                             'sort_key'    => $sort_key++,
+                    'address'     => 'asset-unlock-tx',
+                    'effect'      => "+?",
+                    'sort_key'    => $sort_key++,
+                ];
+            }
+
+            $shared_masternode_address = match ($transaction['type'] ?? null)
+            {
+                10, '10' => 'pro-dis-tx',
+                11, '11' => 'pro-up-share-tx',
+                12, '12' => 'pro-up-shared-reg-tx',
+                default => null,
+            };
+
+            if (isset($transaction['extraPayloadSize']) && $shared_masternode_address !== null)
+            {
+                $found++;
+
+                $events[] = ['transaction' => $transaction['txid'],
+                    'address'     => $shared_masternode_address,
+                    'effect'      => "+?",
+                    'sort_key'    => $sort_key++,
                 ];
             }
 
